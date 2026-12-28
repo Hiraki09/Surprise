@@ -371,18 +371,18 @@ function initStars(){
 }
 
 function initLanterns(){
-  const total=6;
+  const total=14;
   lanterns=Array.from({length:total},(_,i)=>{
     const leftSide=i%2===0;
-    const xBase=leftSide?rnd(W*.05,W*.22):rnd(W*.78,W*.95);
+    const xBase=leftSide?rnd(W*.03,W*.26):rnd(W*.74,W*.97);
     return{
       side:leftSide?0:1,
       x:xBase,
-      y:rnd(H*.18,H*.82),
-      scale:rnd(.72,1.15),
-      vy:rnd(.18,.34),
-      swayAmp:rnd(8,18),
-      swaySpd:rnd(.5,.9),
+      y:rnd(H*.08,H*.86),
+      scale:rnd(.58,1.18),
+      vy:rnd(.16,.38),
+      swayAmp:rnd(8,20),
+      swaySpd:rnd(.45,.95),
       phase:rnd(0,Math.PI*2),
       flick:rnd(0,Math.PI*2)
     };
@@ -679,7 +679,7 @@ function step(){
     l.y-=l.vy;
     if(l.y<-36){
       l.y=H-RH+20;
-      l.x=l.side===0?rnd(W*.05,W*.22):rnd(W*.78,W*.95);
+      l.x=l.side===0?rnd(W*.03,W*.26):rnd(W*.74,W*.97);
     }
     drawLantern(l,tNow);
   }
