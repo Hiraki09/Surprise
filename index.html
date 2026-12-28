@@ -52,10 +52,17 @@ canvas#sky{
 
 .cityline{
   position:fixed;bottom:0;left:0;right:0;height:clamp(65px,12vh,130px);
-  pointer-events:none;z-index:2;opacity:.92;
+  pointer-events:none;z-index:2;opacity:.96;
   background:linear-gradient(to top, rgba(4,4,14,.95) 0%, transparent 100%);
 }
 .cityline svg{position:absolute;bottom:0;left:0;width:100%;height:100%;display:block}
+.win{
+  animation:winTwinkle var(--d,4s) ease-in-out var(--delay,0s) infinite alternate;
+}
+@keyframes winTwinkle{
+  0%{opacity:var(--o1,.35)}
+  100%{opacity:var(--o2,1)}
+}
 
 .stage{
   position:fixed;inset:0;z-index:3;
@@ -247,6 +254,7 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 <div class="cityline" aria-hidden="true">
   <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
     <path fill="#050614" d="M0,120 L0,92 L38,92 L38,68 L62,68 L62,92 L95,92 L95,52 L112,52 L112,35 L132,35 L132,52 L148,52 L148,92 L185,92 L185,74 L220,74 L220,58 L255,58 L255,86 L290,86 L290,44 L318,44 L318,30 L328,18 L338,30 L338,44 L365,44 L365,92 L410,92 L410,64 L460,64 L460,82 L505,82 L505,48 L545,48 L545,76 L580,76 L580,56 L622,56 L622,38 L660,38 L660,92 L710,92 L710,62 L748,62 L748,26 L770,26 L770,12 L776,12 L776,26 L798,26 L798,62 L835,62 L835,88 L885,88 L885,54 L930,54 L930,78 L968,78 L968,42 L1015,42 L1015,72 L1055,72 L1055,50 L1095,50 L1095,84 L1145,84 L1145,36 L1178,36 L1178,56 L1212,56 L1212,92 L1255,92 L1255,66 L1298,66 L1298,46 L1338,46 L1338,76 L1385,76 L1385,58 L1418,58 L1418,86 L1440,86 L1440,120 Z"/>
+    <g id="cityWindows"></g>
   </svg>
 </div>
 
@@ -280,7 +288,7 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
   <div id="card" hidden>
     <span class="badge">✨ NEW YEAR 2027 ✨</span>
     <h2>คำอวยพรปีใหม่</h2>
-    <p>สวัสดีปี 2027 ขอให้ปีนี้มีแต่ความสุข</p>
+    <p>สวัสดีปี 2026 ขอให้ปีนี้มีแต่ความสุข</p>
     <p>พบเจอแต่เรื่องราวดีๆ ตั้งแต่เริ่มปีและทุกเดือนของปี</p>
     <p>เป็นปีที่สมหวังในทุกๆ อย่างที่เราตั้งเป้าไว้</p>
     <p>พบเจอแต่ผู้คนที่น่ารัก สดใส เป็นปีที่มีแต่รอยยิ้ม</p>
@@ -295,6 +303,36 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 <script>
 const $=id=>document.getElementById(id),cv=$('sky'),g=cv.getContext('2d');
 let W,H,rockets=[],sparks=[],stars=[],glitters=[],phase='start',ac,muted=false,flash=0,autoTimer=null;
+
+function buildCityWindows(){
+  const wrap=$('cityWindows');
+  if(!wrap)return;
+  const blocks=[
+    [38,62,68],[95,148,52],[185,220,74],[220,255,58],
+    [290,365,44],[410,460,64],[505,545,48],[580,622,56],
+    [622,660,38],[710,748,62],[748,798,26],[885,930,54],
+    [968,1015,42],[1055,1095,50],[1145,1178,36],[1178,1212,56],
+    [1255,1298,66],[1298,1338,46],[1385,1418,58]
+  ];
+  const colors=['#ffe699','#ffd45c','#fff0b8','#ffc94a'];
+  let html='';
+  for(const [x1,x2,yTop] of blocks){
+    for(let x=x1+5;x<x2-6;x+=7){
+      for(let y=yTop+7;y<112;y+=9){
+        if(Math.random()<0.42){
+          const c=colors[Math.floor(Math.random()*colors.length)];
+          const o1=(0.2+Math.random()*0.4).toFixed(2);
+          const o2=(0.75+Math.random()*0.25).toFixed(2);
+          const d=(2.5+Math.random()*4.5).toFixed(1)+'s';
+          const delay=(Math.random()*3).toFixed(1)+'s';
+          html+=`<rect class="win" x="${x}" y="${y}" width="3" height="4" rx="0.5" fill="${c}" style="--o1:${o1};--o2:${o2};--d:${d};--delay:${delay}"/>`;
+        }
+      }
+    }
+  }
+  wrap.innerHTML=html;
+}
+buildCityWindows();
 
 function size(){
   const d=Math.min(devicePixelRatio||1,2);
